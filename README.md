@@ -13,7 +13,7 @@ Requires Java 17+, Maven and Chrome. Selenium Manager downloads the browser driv
 
 ## Roadmap
 - [x] Maven + Selenium + TestNG setup, smoke test
-- [ ] Test plan and test cases (login, cart)
+- [x] Test plan and test cases (login, cart): [docs/test-plan.md](docs/test-plan.md)
 - [ ] Page Object Model + login/cart tests
 - [ ] Data-driven tests, screenshots on failure, HTML report
 - [ ] REST Assured API tests + Postman collection
