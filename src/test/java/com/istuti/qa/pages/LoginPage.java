@@ -1,6 +1,7 @@
 package com.istuti.qa.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
@@ -42,7 +43,12 @@ public class LoginPage extends BasePage {
         return this;
     }
 
+    /** Waits up to 10 seconds for the Login button, e.g. right after logging out. */
     public boolean isLoaded() {
-        return isPresent(loginButton);
+        try {
+            return visible(loginButton).isDisplayed();
+        } catch (TimeoutException e) {
+            return false;
+        }
     }
 }
