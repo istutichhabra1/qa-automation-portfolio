@@ -1,22 +1,47 @@
 # QA Automation Portfolio
 
+[![UI tests](https://github.com/istutichhabra1/qa-automation-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/istutichhabra1/qa-automation-portfolio/actions/workflows/ci.yml)
+
 Selenium + Java + TestNG framework, built in public. Tests run against [saucedemo.com](https://www.saucedemo.com).
 
 ## Tech stack
-Java 17 · Selenium 4 · TestNG · Maven
+Java 17 · Selenium 4 · TestNG · Maven · GitHub Actions
 
 ## How to run
 ```bash
-mvn clean test
+mvn clean test                  # opens Chrome
+mvn clean test -Dheadless=true  # runs without a visible browser
 ```
 Requires Java 17+, Maven and Chrome. Selenium Manager downloads the browser driver automatically.
+
+Every push to `main` also runs the suite in headless Chrome on GitHub Actions (see the **Actions** tab). The TestNG report and any failure screenshots are uploaded as a build artifact.
+
+## Project structure
+```
+src/test/java/com/istuti/qa/
+├── base/BaseTest.java            # starts and quits Chrome for every test
+├── pages/                        # Page Object Model
+│   ├── BasePage.java             # explicit waits and shared helpers
+│   ├── LoginPage.java
+│   ├── InventoryPage.java        # Products page
+│   └── CartPage.java
+├── tests/
+│   ├── SmokeTest.java
+│   ├── LoginTest.java            # TC-L01 to TC-L12, data-driven negative cases
+│   └── CartTest.java             # TC-C01 to TC-C08
+└── utils/ScreenshotListener.java # saves a screenshot when a test fails
+```
+Test case IDs match [docs/test-plan.md](docs/test-plan.md).
+
+## Known issue
+`CartTest.problemUserCanAddEveryProduct` (TC-C08) checks BUG-01, a deliberate defect in the demo site: `problem_user` cannot add 3 of the 6 products. It is expected to fail, so it sits in the `known-bugs` group and is excluded from the default run. To see it fail on purpose, remove the `<exclude name="known-bugs"/>` line from `testng.xml`.
 
 ## Roadmap
 - [x] Maven + Selenium + TestNG setup, smoke test
 - [x] Test plan and test cases (login, cart): [docs/test-plan.md](docs/test-plan.md)
-- [ ] Page Object Model + login/cart tests
-- [ ] Data-driven tests, screenshots on failure, HTML report
+- [x] Page Object Model + login/cart tests
+- [x] Data-driven tests, screenshots on failure, TestNG report
+- [x] GitHub Actions CI (headless Chrome)
 - [ ] REST Assured API tests + Postman collection
 - [ ] SQL validation tests
-- [ ] GitHub Actions CI
 - [ ] JMeter load test, axe accessibility scan
