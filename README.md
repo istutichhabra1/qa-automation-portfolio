@@ -33,6 +33,9 @@ src/test/java/com/istuti/qa/
 ```
 Test case IDs match [docs/test-plan.md](docs/test-plan.md).
 
+## SDET interview questions
+[docs/sdet-interview-questions.md](docs/sdet-interview-questions.md) has 40 questions with short model answers: Java, Selenium, TestNG, Playwright, API testing, SQL, Git and CI, framework design, testing fundamentals and scenarios. Answers are collapsed, so you can try each question before you check it. Some answers link to the code in this repo.
+
 ## Known issue
 `CartTest.problemUserCanAddEveryProduct` (TC-C08) checks BUG-01, a deliberate defect in the demo site: `problem_user` cannot add 3 of the 6 products. It is expected to fail, so it sits in the `known-bugs` group and is excluded from the default run. To see it fail on purpose, remove the `<exclude name="known-bugs"/>` line from `testng.xml`.
 
