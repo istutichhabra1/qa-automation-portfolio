@@ -33,6 +33,12 @@ src/test/java/com/istuti/qa/
 ```
 Test case IDs match [docs/test-plan.md](docs/test-plan.md).
 
+## API tests with Postman
+[api-tests/postman](api-tests/postman) has a Postman collection for the public demo API JSONPlaceholder: 10 requests covering GET, POST, PUT, PATCH, DELETE and two negative cases. It uses variables, request chaining and a JSON schema check. Import it into Postman, or run it from the terminal with Newman:
+```bash
+npx newman run api-tests/postman/jsonplaceholder.postman_collection.json
+```
+
 ## SDET interview questions
 [docs/sdet-interview-questions.md](docs/sdet-interview-questions.md) has 40 questions with short model answers: Java, Selenium, TestNG, Playwright, API testing, SQL, Git and CI, framework design, testing fundamentals and scenarios. Answers are collapsed, so you can try each question before you check it. Some answers link to the code in this repo.
 
@@ -45,6 +51,7 @@ Test case IDs match [docs/test-plan.md](docs/test-plan.md).
 - [x] Page Object Model + login/cart tests
 - [x] Data-driven tests, screenshots on failure, TestNG report
 - [x] GitHub Actions CI (headless Chrome)
-- [ ] REST Assured API tests + Postman collection
+- [x] Postman collection for a public API: [api-tests/postman](api-tests/postman)
+- [ ] REST Assured API tests
 - [ ] SQL validation tests
 - [ ] JMeter load test, axe accessibility scan
