@@ -39,6 +39,12 @@ Test case IDs match [docs/test-plan.md](docs/test-plan.md).
 npx newman run api-tests/postman/jsonplaceholder.postman_collection.json
 ```
 
+## SQL data checks
+[sql/data-checks.sql](sql/data-checks.sql) creates a small sample shop database with mistakes planted in it, then finds them with 9 checks: duplicate emails, missing fields, orders without a customer, wrong statuses, bad quantities, totals that do not add up, missing payments and wrong dates. Each check returns only the bad rows, so no rows means it passed. The last query shows all 9 as a PASS/FAIL table. Every query has a comment with the expected result. Run on SQLite:
+```bash
+sqlite3 -header -column :memory: ".read sql/data-checks.sql"
+```
+
 ## SDET interview questions
 [docs/sdet-interview-questions.md](docs/sdet-interview-questions.md) has 40 questions with short model answers: Java, Selenium, TestNG, Playwright, API testing, SQL, Git and CI, framework design, testing fundamentals and scenarios. Answers are collapsed, so you can try each question before you check it. Some answers link to the code in this repo.
 
@@ -53,5 +59,5 @@ npx newman run api-tests/postman/jsonplaceholder.postman_collection.json
 - [x] GitHub Actions CI (headless Chrome)
 - [x] Postman collection for a public API: [api-tests/postman](api-tests/postman)
 - [ ] REST Assured API tests
-- [ ] SQL validation tests
+- [x] SQL data checks on a sample database: [sql/data-checks.sql](sql/data-checks.sql)
 - [ ] JMeter load test, axe accessibility scan
