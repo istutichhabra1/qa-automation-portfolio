@@ -7,8 +7,8 @@
 --
 -- How to read the results:
 --   * Checks 1 to 9 look for BAD rows. No rows back = the check passes.
---   * The sample data has mistakes planted on purpose, so each of these
---     checks finds something. "Expected" says what you should see.
+--   * The sample data has mistakes planted on purpose, so checks 1 to 8
+--     find something. Check 9 passes. "Expected" says what you should see.
 --   * Queries 10 and 11 are reports, not pass/fail checks.
 --   * Query 12 puts checks 1 to 9 into one PASS/FAIL table.
 --
