@@ -45,6 +45,9 @@ npx newman run api-tests/postman/jsonplaceholder.postman_collection.json
 sqlite3 -header -column :memory: ".read sql/data-checks.sql"
 ```
 
+## Bug report template
+[docs/bug-report-template.md](docs/bug-report-template.md) has a bug report template to copy, and the same template filled in for BUG-01, a deliberate defect in the demo site's cart. It also explains severity and priority with examples, compares weak and better titles, and ends with a checklist to use before you submit.
+
 ## SDET interview questions
 [docs/sdet-interview-questions.md](docs/sdet-interview-questions.md) has 40 questions with short model answers: Java, Selenium, TestNG, Playwright, API testing, SQL, Git and CI, framework design, testing fundamentals and scenarios. Answers are collapsed, so you can try each question before you check it. Some answers link to the code in this repo.
 
@@ -58,6 +61,7 @@ sqlite3 -header -column :memory: ".read sql/data-checks.sql"
 - [x] Data-driven tests, screenshots on failure, TestNG report
 - [x] GitHub Actions CI (headless Chrome)
 - [x] Postman collection for a public API: [api-tests/postman](api-tests/postman)
+- [x] Bug report template with a filled example: [docs/bug-report-template.md](docs/bug-report-template.md)
 - [ ] REST Assured API tests
 - [x] SQL data checks on a sample database: [sql/data-checks.sql](sql/data-checks.sql)
 - [ ] JMeter load test, axe accessibility scan
