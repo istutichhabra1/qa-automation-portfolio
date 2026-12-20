@@ -33,6 +33,15 @@ src/test/java/com/istuti/qa/
 ```
 Test case IDs match [docs/test-plan.md](docs/test-plan.md).
 
+## Playwright login tests (TypeScript)
+[playwright](playwright) has 5 login tests for the same demo site: valid login, wrong password and three empty-field cases. The negative cases are rows in one list, and a loop creates one test per row. On failure, Playwright saves a screenshot and a trace. The case IDs match the Selenium tests, so you can compare the two tools.
+```bash
+cd playwright
+npm install
+npx playwright install chromium
+npm test
+```
+
 ## API tests with Postman
 [api-tests/postman](api-tests/postman) has a Postman collection for the public demo API JSONPlaceholder: 10 requests covering GET, POST, PUT, PATCH, DELETE and two negative cases. It uses variables, request chaining and a JSON schema check. Import it into Postman, or run it from the terminal with Newman:
 ```bash
@@ -62,6 +71,7 @@ sqlite3 -header -column :memory: ".read sql/data-checks.sql"
 - [x] GitHub Actions CI (headless Chrome)
 - [x] Postman collection for a public API: [api-tests/postman](api-tests/postman)
 - [x] Bug report template with a filled example: [docs/bug-report-template.md](docs/bug-report-template.md)
+- [x] Playwright login tests in TypeScript: [playwright](playwright)
 - [ ] REST Assured API tests
 - [x] SQL data checks on a sample database: [sql/data-checks.sql](sql/data-checks.sql)
 - [ ] JMeter load test, axe accessibility scan
